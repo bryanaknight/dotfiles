@@ -21,11 +21,12 @@ An issue should let someone who wasn't in the conversation understand the proble
 
 ## The body
 
-Without a template, use these sections as `##` headings, in this order:
+Without a template, use these sections as `##` headings, in this order (Alternatives is optional):
 
 - **Context:** what part of the system this is about and why it matters. Enough that a reader new to the area can follow the rest.
 - **Problem:** what happens now versus what should happen, and who is affected. Back it with evidence: links and short excerpts with numbers where they exist (error rate, affected orgs, latency). For bugs, include reproduction steps, or say plainly that you don't have any.
-- **Proposal** (or **Solution** when the approach is settled): the suggested approach. If there are real alternatives, list each with its main tradeoff. Note open questions and who should decide them. If there's no proposal yet, say so rather than invent one.
+- **Proposal** (or **Solution** when the approach is settled): the suggested approach. Note open questions and who should decide them. If there's no proposal yet, say so rather than invent one.
+- **Alternatives:** other approaches considered, each with its main tradeoff and why the proposal wins. Omit when there are no real alternatives.
 - **The Work:** a `- [ ]` task list with a more granular view of what actually needs to happen, each item small enough to pick up and finish. Include rollout and cleanup steps (feature flag, backfill, removing the flag) when they apply.
 
 For a large piece of work, file a parent issue for the goal and sub-issues for independently shippable pieces, and link them.
