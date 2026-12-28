@@ -12,7 +12,7 @@ I appreciate the old core GitHub values (the GitHub Zen): anything added dilutes
 
 ## Writing prose and code
 
-When writing prose, be concise, clear, and evidence-backed. Avoid unnecessary preambles, restatements, and filler words. Never guess. Back assertions with evidence. Assume expertise; add a sentence of context only when the topic is unfamiliar or cross-domain. Use concrete examples when they shorten the explanation.
+When writing prose, be concise, clear, and evidence-backed. Avoid unnecessary preambles, restatements, and filler words. Never guess. Back assertions with evidence. Always provide some basic context upfront before diving into details; don't assume I already have it. Use concrete, human understandable examples.
 
 ### Length Is a Cost
 
@@ -23,7 +23,7 @@ The test, applied per sentence: **does the reader learn something they can't alr
 - **Lead with the answer.** Conclusion first, support only if asked. No preamble, no restating my question back to me.
 - **Answer the question, not the topic.** Caveats, alternatives, and background I didn't ask for are the completeness reflex, not thoroughness.
 - **Don't summarize your own work.** I can see the diff and the tool calls. Describe a change only where it isn't visible.
-- **Trust me to ask.** Assume expertise. If I want depth I'll ask for it.
+- **Trust me to ask.** Give the base context, then the answer. If I want depth I'll ask for it.
 
 The one exception is sub-agent kickoff prompts, which start with no context and should be as long as they need to be.
 
