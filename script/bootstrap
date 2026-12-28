@@ -126,18 +126,15 @@ if [[ "$OSTYPE" != "linux-gnu"* ]]; then
     fi
 fi
 
-# Link Copilot instructions
-read -p "[dotfiles] Do you wish to link your Copilot instructions? (old ones will be backed up to ~/dotfiles_old) " -n 1 -r
-echo
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    mkdir -p ~/dotfiles_old
-    mkdir -p ~/.copilot
+# Link Copilot instructions (old ones are backed up to ~/dotfiles_old)
+echo "[dotfiles] Linking Copilot instructions"
+mkdir -p ~/dotfiles_old
+mkdir -p ~/.copilot
 
-    if [ -f ~/.copilot/copilot-instructions.md ]; then
-        cp -L ~/.copilot/copilot-instructions.md ~/dotfiles_old/copilot-instructions.md
-        rm -f ~/.copilot/copilot-instructions.md
-    fi
-    ln -s ~/.dotfiles/copilot/copilot-instructions.md ~/.copilot/copilot-instructions.md
+if [ -f ~/.copilot/copilot-instructions.md ]; then
+    cp -L ~/.copilot/copilot-instructions.md ~/dotfiles_old/copilot-instructions.md
 fi
+rm -f ~/.copilot/copilot-instructions.md
+ln -s ~/.dotfiles/copilot/copilot-instructions.md ~/.copilot/copilot-instructions.md
 
 echo "[dotfiles] Done setting up dotfiles..."
