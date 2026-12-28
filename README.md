@@ -7,3 +7,6 @@ _everything at my fingertips_
 
 ## VSCode
 `vscode/settings.json` and `vscode/keybindings.json` are symlinked from `~/Library/Application Support/Code/User/` (set up by `script/bootstrap`), so editing settings/keybindings in VSCode updates this repo directly. `vscode/extensions.txt` is a manual snapshot of installed extensions (`code --list-extensions > vscode/extensions.txt`) — regenerate it after installing/removing extensions and commit the update.
+
+## Copilot
+`copilot/copilot-instructions.md` is symlinked to `~/.copilot/copilot-instructions.md` (set up by `script/bootstrap`), so Copilot loads it as global instructions and edits there update this repo directly.
