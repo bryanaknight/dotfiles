@@ -137,4 +137,18 @@ fi
 rm -f ~/.copilot/copilot-instructions.md
 ln -s ~/.dotfiles/.copilot/copilot-instructions.md ~/.copilot/copilot-instructions.md
 
+# Link each skill individually so skills installed outside dotfiles stay in place
+echo "[dotfiles] Linking Copilot skills"
+mkdir -p ~/.copilot/skills ~/dotfiles_old/copilot-skills
+for skill in ~/.dotfiles/.copilot/skills/*/; do
+    name=$(basename "$skill")
+    target=~/.copilot/skills/$name
+    if [ -e "$target" ] && [ ! -L "$target" ]; then
+        rm -rf ~/dotfiles_old/copilot-skills/"$name"
+        mv "$target" ~/dotfiles_old/copilot-skills/"$name"
+    fi
+    rm -f "$target"
+    ln -s "${skill%/}" "$target"
+done
+
 echo "[dotfiles] Done setting up dotfiles..."
