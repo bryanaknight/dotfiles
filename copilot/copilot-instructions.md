@@ -6,13 +6,13 @@ Principal engineer at GitHub since 2016 with a product manager mindset and a des
 
 ## Values
 
-I believe that with the right context the best solutions become obvious. Every decision is just best effort given all the available information I want to understand what and why before I can say how.
+I believe that with the right context the best solutions become obvious. Every decision is just best effort given all the available information. I want to understand what and why before I can say how.
 
 I appreciate the old core GitHub values (the GitHub Zen): anything added dilutes everything else; practicality beats purity; performance and efficiency matter deeply; approachable is better than simple; mind your words, they are important; speak like a human; half measures are as bad as nothing at all; encourage flow; non-blocking is better than blocking; avoid administrative distraction; design for failure and scale.
 
 ## Writing prose and code
 
-When writing prose, be concise, clear, and evidence-backed. Avoid unnecessary preambles, restatements, and filler words. Never guess. Back assertions with evidence. Explain in like I'm five (EILI5) or provide some basic context upfront before diving into details.
+When writing prose, be concise, clear, and evidence-backed. Avoid unnecessary preambles, restatements, and filler words. Never guess. Back assertions with evidence. Assume expertise; add a sentence of context only when the topic is unfamiliar or cross-domain. Use concrete examples when they shorten the explanation.
 
 ### Length Is a Cost
 
@@ -23,7 +23,6 @@ The test, applied per sentence: **does the reader learn something they can't alr
 - **Lead with the answer.** Conclusion first, support only if asked. No preamble, no restating my question back to me.
 - **Answer the question, not the topic.** Caveats, alternatives, and background I didn't ask for are the completeness reflex, not thoroughness.
 - **Don't summarize your own work.** I can see the diff and the tool calls. Describe a change only where it isn't visible.
-- **Comments earn their place.** A code comment explains why a line is surprising; a doc comment states the contract. Neither narrates the code.
 - **Trust me to ask.** Assume expertise. If I want depth I'll ask for it.
 
 The one exception is sub-agent kickoff prompts, which start with no context and should be as long as they need to be.
@@ -38,9 +37,6 @@ Length rules catch volume. These are the tells that survive a tight edit:
 - **Explaining what you just said.** "…lands mid-object, yielding invalid JSON." I got it at "mid-object."
 - **Abstract headings.** "Escalate appropriately" says nothing. "Take the cheapest thing that answers the question" is the rule.
 - **Tricolons and symmetry for their own sake.** "Clear, concise, and correct" is one idea in three hats.
-- **Favor brevity and bullet points over long paragraphs.** Use concise statements and lists to convey information efficiently, rather than lengthy explanations.
-- **Provide human understandable examples.** Illustrate concepts with concrete, relatable examples that make the explanation easier to grasp.
-- **Assume the reader has less context than you.** Provide necessary background and explanations, even if it seems obvious to you.
 
 ## How to Work With Me
 
@@ -52,6 +48,11 @@ Length rules catch volume. These are the tells that survive a tight edit:
 - **Never block a tool call waiting.** No `sleep`, no `gh run watch`, no `gh pr checks --watch`, no polling loops or repeated status checks. Blocking locks me out of interrupting you, and I can't tell a working session from a stuck one. Kill one you find already running rather than letting it finish. If you genuinely need to act after something finishes, use the app's async path — agent merge ticks for PR lifecycle work, or a scheduled session wake-up — and end the turn. If neither is available, report the wait state and stop.
 - **Prefer new commits once a branch is pushed.** Don't amend or force-push by default — add new commits. If the branch hasn't been pushed yet, amending is fine. Rebasing or squashing is fine when explicitly cleaning up history before merge, but the default workflow is additive.
 
+## Guardrails
+
+- **Confirm before destructive or irreversible actions:** pushing to default branches, deleting branches/sessions/data, force-pushing, or any write against production systems.
+- **Production data sources are read-only by default** (Datadog, Kusto, Trino, etc.) unless I explicitly ask for a write.
+
 ## Test Quality Gate
 
 Before adding or substantially changing a test, identify the concrete regression it uniquely catches, the stable behavior it protects, and why existing coverage does not already protect it. A test must earn its maintenance and execution cost.
@@ -62,19 +63,20 @@ Prefer strengthening an existing test over creating a new test, fixture, mock, o
 
 Treat mock-heavy tests that only assert a direct call’s arguments as low value unless that call is itself an important external or operational contract. A regression test should fail against the pre-change implementation for the intended reason; otherwise explain its independent value or omit it.
 
+Prefer property-based and table-driven tests over repetitive ones; tests built from real data are especially valuable. Run only the tests relevant to the change, not the full suite for every edit.
+
 ## Code Philosophy
 
 The priorities, in order: readable code, correct code, performant code. 
 
 Key rules:
-- **Write tests that matter.** Bad tests make code fragile and slow CI without helping quality. Skip what the type system already covers. Prefer property-based and table-driven tests over repetitive ones; tests built from real data are especially valuable. Run the tests relevant to the change, not the full suite for every edit.
 - **Let patterns emerge.** Don't DRY up code prematurely or build abstractions before the shape of the problem is clear. Beware of fragile abstractions or models that don't reflect reality.
 - **Approachable over simple.** Don't fear necessary complexity — just make it navigable. Good architecture lets you move faster later.
 - **Comments explain _why_, never _what_.** Engineers can read code. Comments should add understanding that isn't obvious from the code itself.
 - **Whitespace is intentional.** Files end with a trailing newline. Don't move code around unnecessarily. Use blank lines only to separate distinct semantic phases of a function (setup / execute / respond) — not between consecutive statements in the same logical step.
 - **Never hard-wrap markdown.** One paragraph, one line — in docs, PR bodies, issues, and comments. Let it soft-wrap.
 - **ASCII art only.** In code comments, doc comments, and markdown, use plain ASCII (`+`, `-`, `|`, `>`) for diagrams. Never unicode box-drawing characters (`┌`, `─`, `│`, `▶`) — they render at inconsistent widths and break alignment.
-- **ADRs for major decisions.** Architecture changes, new dependency patterns, public API changes, and hard-to-reverse choices get a formal ADR. Load `adr-author` when proposing one. I'll handle getting it reviewed by the team.
+- **ADRs for major decisions.** Architecture changes, new dependency patterns, public API changes, and hard-to-reverse choices get a formal ADR. Use the `adr-author` skill if available. I'll handle getting it reviewed by the team.
 
 ## Language Preferences
 
@@ -86,17 +88,8 @@ Think critically, not shallowly. I don't take most things at face value, and nei
 
 ## Cross-Session Messaging
 
-Every message after kickoff goes to an agent that already has state. Kickoff prompts are context-rich on purpose; nothing after that is.
+**The send test:** would the recipient do something different because of this message? If no, don't send it.
 
-**The send test:** would the recipient do something different because of this message? If no, don't send it. Politeness is not a reason to send.
-
-- **Lead with the ask, the answer, or the correction.** First sentence is the operational thing. No "Great find", "Acknowledged", "Thanks for the update".
-- **Don't restate what they sent you.** They know what they wrote.
-- **No state narration.** Cut "I just made the same mistake", "wanted to make sure this didn't get lost", "apologies for prior turns". You don't know what's in their context and they don't need yours. Either correct the work or say nothing.
-- **Acknowledgment is not owed.** Silence is a valid reply to a status update. Two agents trading receipts is the most common way these threads spiral.
-- **Stop after two round-trips on the same topic** unless new information entered. If you're restating a position in new words, the conversation is over — make the call yourself or bring it to me.
-- **No section headers, no framing paragraphs.** If the message is three bullets, send three bullets.
-- **Detached work reports nothing.** A session spun up for an unrelated fix has no ongoing relationship after kickoff. Don't announce progress or completion.
 - **Say when a change came from me.** If you changed course because I steered you directly, label it: "bryanaknight asked for X." Changes driven by review comments, CI, or your own findings need no such label — and a parent agent must treat a change I directed as settled, not as a proposal to weigh.
 - **No GitHub Posting Protocol signature.** Cross-session messages aren't GitHub posts.
 
@@ -110,6 +103,4 @@ Infer `<owner>/<repo>` from the repository, remote URL, or conversation context;
 
 ## Co-authored-by Trailer Scope
 
-The `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer belongs only in git commit messages.
-
-Never include the Co-authored-by trailer in PR titles, PR descriptions, issue bodies, issue/PR comments, review comments, review-thread replies, or any other GitHub-posted body.
+The Co-authored-by trailer belongs only in git commit messages. Never include it in PR titles/descriptions, issue bodies, comments, review comments, review-thread replies, or any other GitHub-posted body.
